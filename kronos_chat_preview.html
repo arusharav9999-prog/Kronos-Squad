@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRONOS — Chat Preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09090b;color:#eee;font-family:Arial, sans-serif}
+.app{height:100vh;min-height:650px;display:grid;grid-template-columns:72px 220px 1fr 210px;background:#100c0e}
+.brand{background:#080809;border-right:1px solid #382027;display:flex;align-items:center;flex-direction:column;padding:18px 10px;gap:18px}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#8d142d,#681323);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 0 20px #9d163c55}
+.server{width:43px;height:43px;border-radius:14px;background:#281116;display:grid;place-items:center;color:#d9a2ff;font-weight:bold}
+.server.active{border:1px solid #c12d55;box-shadow:0 0 12px #d51e3555}
+.channels{background:#160e11;border-right:1px solid #382027;padding:22px 14px}
+h1{font-size:17px;letter-spacing:3px;margin:0 0 5px;color:#f2eaf4}
+.sub{font-size:10px;color:#a18da7;letter-spacing:2px;margin-bottom:28px}
+.section{font-size:10px;color:#827987;letter-spacing:1.5px;margin:20px 0 9px}
+.channel{padding:10px 11px;border-radius:8px;color:#aaa1ad;font-size:13px;margin:3px 0}
+.channel.active{background:#45101d;color:#fff;border-left:3px solid #ed263f}
+.channel span{color:#b5a9b8;margin-right:8px}
+.profile{position:absolute;bottom:0;left:72px;width:220px;background:#1d1115;padding:13px;display:flex;align-items:center;gap:10px}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#8f182b,#651323);display:grid;place-items:center;font-weight:bold}
+.username{font-size:12px;font-weight:bold}.status{font-size:10px;color:#9c91a1;margin-top:3px}
+.chat{display:flex;flex-direction:column;min-width:0}
+.top{height:66px;border-bottom:1px solid #382027;display:flex;align-items:center;padding:0 22px;gap:10px}
+.hash{font-size:22px;color:#ed4657}.top strong{font-size:14px}.topic{font-size:11px;color:#938896;margin-left:10px}
+.topright{margin-left:auto;color:#a99eae;font-size:12px}
+.messages{padding:24px;overflow:auto;flex:1}
+.notice{border:1px solid #4a2028;background:#211014;border-radius:10px;padding:13px 15px;margin-bottom:24px;color:#c8b9c9;font-size:12px}
+.notice b{color:#ff9aa5}
+.msg{display:flex;gap:12px;margin:20px 0}
+.msg .avatar{flex-shrink:0;width:38px;height:38px}
+.meta{font-size:13px;font-weight:bold}.time{font-size:10px;color:#807582;font-weight:normal;margin-left:8px}
+.body{font-size:13px;line-height:1.55;color:#d0c8d2;margin-top:5px}
+.tag{color:#ff8290;background:#48151f;padding:2px 5px;border-radius:4px}
+.reaction{display:inline-block;border:1px solid #60303a;border-radius:12px;padding:4px 8px;margin:7px 5px 0 0;font-size:11px;color:#f0c4c8}
+.composer{margin:0 22px 20px;background:#1d1115;border:1px solid #5a2730;border-radius:10px;padding:14px;color:#817783;font-size:13px}
+.right{border-left:1px solid #382027;background:#160e11;padding:22px 15px}
+.right h3{font-size:11px;color:#9f91a3;letter-spacing:1.5px;margin:8px 0 16px}
+.member{display:flex;align-items:center;gap:9px;margin:13px 0;font-size:12px;color:#d6ced8}
+.dot{width:8px;height:8px;border-radius:50%;background:#58c58a;margin-left:auto}
+.member .avatar{width:29px;height:29px;font-size:11px}
+.footer{font-size:10px;color:#766c7b;margin-top:28px;line-height:1.5}
+@media(max-width:850px){.app{grid-template-columns:58px 180px 1fr}.right{display:none}.profile{left:58px;width:180px}}
+@media(max-width:560px){.app{grid-template-columns:52px 1fr}.channels{display:none}.profile{display:none}.brand{padding:12px 5px}.messages{padding:14px}.top{padding:0 14px}.composer{margin:0 12px 14px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="brand">
+    <div class="logo">K</div><div class="server active">K</div><div class="server">+</div>
+  </aside>
+  <aside class="channels">
+    <h1>KRONOS</h1><div class="sub">COMMUNITY</div>
+    <div class="section">COMMUNITY</div>
+    <div class="channel"><span>◈</span> announcements</div>
+    <div class="channel active"><span>#</span> general-chat</div>
+    <div class="channel"><span>#</span> gaming</div>
+    <div class="channel"><span>#</span> clips-and-highlights</div>
+    <div class="section">BATTLE ZONE</div>
+    <div class="channel"><span>#</span> battle-plans</div>
+    <div class="channel"><span>▣</span> battle-calendar</div>
+    <div class="section">VOICE ROOMS</div>
+    <div class="channel"><span>◖</span> squad voice</div>
+    <div class="channel"><span>◖</span> chill room</div>
+    <div class="profile"><div class="avatar">Y</div><div><div class="username">YourUsername</div><div class="status">● Online · Member</div></div></div>
+  </aside>
+  <main class="chat">
+    <header class="top"><span class="hash">#</span><strong>general-chat</strong><span class="topic">Talk with the KRONOS community</span><div class="topright">⌕ &nbsp; ☷ &nbsp; ⚙</div></header>
+    <section class="messages">
+      <div class="notice"><b>Welcome to #general-chat</b><br>Keep it friendly, respect other members, and follow the community rules.</div>
+      <div class="msg"><div class="avatar">K</div><div><div class="meta">KronosFan <span class="time">Today at 6:42 PM</span></div><div class="body">What's up everyone? Anyone playing today?</div><div class="reaction">🔥 3</div><div class="reaction">👑 1</div></div></div>
+      <div class="msg"><div class="avatar">N</div><div><div class="meta">NightRider <span class="time">Today at 6:44 PM</span></div><div class="body">I'm online! Let's make a squad.</div></div></div>
+      <div class="msg"><div class="avatar">A</div><div><div class="meta">Aero <span class="time">Today at 6:46 PM</span></div><div class="body">Check <span class="tag">#battle-calendar</span> for upcoming matches.</div></div></div>
+    </section>
+    <div class="composer">＋ &nbsp; Message #general-chat</div>
+  </main>
+  <aside class="right">
+    <h3>ONLINE — 3</h3>
+    <div class="member"><div class="avatar">K</div>KronosFan<div class="dot"></div></div>
+    <div class="member"><div class="avatar">N</div>NightRider<div class="dot"></div></div>
+    <div class="member"><div class="avatar">A</div>Aero<div class="dot"></div></div>
+    <h3 style="margin-top:30px">OFFLINE — 2</h3>
+    <div class="member"><div class="avatar">V</div>VoidWalker</div>
+    <div class="member"><div class="avatar">D</div>DarkNova</div>
+    <div class="footer">KRONOS COMMUNITY<br>Preview interface · Sample messages</div>
+  </aside>
+</div>
+</body>
+</html>
