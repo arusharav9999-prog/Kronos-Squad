@@ -86,5 +86,21 @@ h1{font-size:17px;letter-spacing:3px;margin:0 0 5px;color:#f2eaf4}
     <div class="footer">KRONOS COMMUNITY<br>Preview interface · Sample messages</div>
   </aside>
 </div>
+  
+<!-- SUPABASE CONNECTION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://evoxdgqhtnnvuovzbbqb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_CTJHVCYJPurmUgblNAJ8rA_JBMx6kTt";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("KRONOS COMMUNITY: Supabase connected!");
+</script>
+
 </body>
 </html>
